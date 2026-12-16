@@ -54,7 +54,7 @@ report/
 ## Task ownership
 | Member | Issues |
 |---|---|
-| Member 1 | #1 Setup, #2 A1, #3 A2, #4 B1, #5 Merge final notebook |
-| Member 2 | #6 B2 Bagging, #7 B3 Voting, #8 Architecture diagram, #9 Final check |
-| Member 3 | #10 C1 K-Means, #11 C3 Hierarchical, #12 Report assembly |
-| Member 4 | #13 C2 SOM, #14 C4 FCM, #15 Clustering comparison |
+| Member 1 | #1 SETUP, #2 A1, #3 A2, #4 B1, #5 FINAL-1 (merge notebook) |
+| Member 2 | #6 B2, #7 B3a (voting), #8 B3b (diagram), #9 FINAL-2 (final check) |
+| Member 3 | #10 C1 (K-Means, choose K), #11 C3, #12 FINAL-3 (report) |
+| Member 4 | #13 C2, #14 C4a (FCM), #15 C4b (comparison) |
