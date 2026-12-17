@@ -1,0 +1,15 @@
+{
+  "method": "K-Means++",
+  "chosen_k": 4,
+  "n_init": 10,
+  "wcss": 29576.2,
+  "silhouette": 0.2022,
+  "ari": 0.9492,
+  "fit_time_s": 0.051,
+  "cluster_sizes": [
+    187,
+    172,
+    177,
+    184
+  ]
+}
