@@ -4,10 +4,13 @@ Ensemble learning (Topic 7) and clustering (Topic 8) on one labelled public data
 **Submission:** 20 Dec 2026, before 11:59 pm, via UUM Learning Portal (`final.ipynb` + `report/final_report.pdf`).
 
 ## Dataset
-- **Name:** _TBD (decided in issue #1)_
-- **Source / link:** _TBD_
-- **Classes used:** _TBD_ and the reason
-- **Citation:** _TBD_
+- **Name:** UCI Optical Recognition of Handwritten Digits
+- **Source / link:** UCI Machine Learning Repository, https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits (also on Kaggle). We load it with `sklearn.datasets.load_digits`, which ships the 1,797-image test portion of the UCI data: 8×8 images, 64 pixel features with values 0–16, 10 classes, no missing values.
+- **Classes used:** digits **0, 1, 4 and 7** (720 samples, about 180 per class; split 576 train / 144 test).
+  **Reason:** Part C tests only K = 2–5 clusters. With all 10 digits, no K in that range can match the true classes. Four visually distinct digits let K-Means, SOM, hierarchical clustering and FCM recover real classes, keep the plots readable, and keep SOM, hierarchical and FCM fast. The same subset is used for Part B, so both topics use one dataset.
+- **Citation:** Alpaydin, E., & Kaynak, C. (1998). *Optical recognition of handwritten digits* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C50P49
+
+`python common.py` prints the shapes and class counts as a self-test.
 
 ## Setup (once per member)
 1. Install Python 3.11+ and VS Code (with the Python and Jupyter extensions), or Jupyter.
