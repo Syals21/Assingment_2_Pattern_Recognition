@@ -36,6 +36,7 @@ notebooks/
   C4_fcm.ipynb                C4           (issue #14)
   C_comparison.ipynb          C4 summary   (issue #15)
 final.ipynb                   merged notebook for submission (issue #5)
+tools/build_final.py          rebuilds final.ipynb from the notebooks (issue #5)
 results/                      JSON/CSV results shared between issues
 report/
   sections/                   report text, one markdown file per section
