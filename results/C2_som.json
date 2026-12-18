@@ -1,0 +1,23 @@
+{
+  "method": "SOM 5x5 + K-Means on node weights",
+  "chosen_k": 4,
+  "grid": [
+    5,
+    5
+  ],
+  "quantisation_error": 4.5639,
+  "topographic_error": 0.0472,
+  "node_purity": 0.9833,
+  "wcss": 29825.57,
+  "silhouette": 0.1958,
+  "ari": 0.942,
+  "ari_mean_10_seeds": 0.7827,
+  "ari_std_10_seeds": 0.154,
+  "fit_time_s": 0.6184,
+  "cluster_sizes": [
+    167,
+    188,
+    183,
+    182
+  ]
+}
