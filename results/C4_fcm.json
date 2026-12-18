@@ -1,0 +1,18 @@
+{
+  "method": "Fuzzy C-Means",
+  "chosen_k": 4,
+  "m": 2,
+  "input": "PCA (2 components) of X_clust",
+  "fpc": 0.706,
+  "fpc_on_64_features": 0.25,
+  "wcss": 30248.88,
+  "silhouette": 0.1885,
+  "ari": 0.772,
+  "fit_time_s": 0.0225,
+  "cluster_sizes": [
+    191,
+    175,
+    175,
+    179
+  ]
+}
