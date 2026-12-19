@@ -1,0 +1,5 @@
+method,clustered on,WCSS,silhouette,ARI,fit time (s),smallest,largest,sizes,WCSS (lower is better),silhouette (higher is better),ARI (higher is better)
+K-Means++,64 pixels,29576.2,0.2022,0.9492,0.051,172,187,"[187, 172, 177, 184]",1,1,1
+SOM + K-Means,64 pixels,29825.57,0.1958,0.942,0.6184,167,188,"[167, 188, 183, 182]",2,2,2
+Hierarchical (Ward),64 pixels,30021.23,0.1904,0.6744,0.0109,27,328,"[176, 189, 27, 328]",3,3,4
+Fuzzy C-Means,2 PCA components,30248.88,0.1885,0.772,0.0225,175,191,"[191, 175, 175, 179]",4,4,3
