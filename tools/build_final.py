@@ -39,10 +39,14 @@ PARTS = [
 ]
 
 MEMBERS = [
-    ("Member 1", "wan4qil", "#1 SETUP, #2 A1, #3 A2, #4 B1, #5 FINAL-1 (merge notebook)"),
-    ("Member 2", "izzuanghazali05-svg", "#6 B2, #7 B3a (voting), #8 B3b (diagram), #9 FINAL-2 (final check)"),
-    ("Member 3", "Syals21", "#10 C1 (K-Means, choose K), #11 C3, #12 FINAL-3 (report)"),
-    ("Member 4", "Alyetok", "#13 C2, #14 C4a (FCM), #15 C4b (comparison)"),
+    ("Member 1", "WAN AQIL AMSYAR BIN MOHD ZAILANI", "306489", "wan4qil",
+     "#1 SETUP, #2 A1, #3 A2, #4 B1, #5 FINAL-1 (merge notebook)"),
+    ("Member 2", "IZZUAN ISKANDAR BIN MD GHAZALI", "306660", "izzuanghazali05-svg",
+     "#6 B2, #7 B3a (voting), #8 B3b (diagram), #9 FINAL-2 (final check)"),
+    ("Member 3", "MUHAMMAD SYABIL BIN SAHUL HAMID", "308234", "Syals21",
+     "#10 C1 (K-Means, choose K), #11 C3, #12 FINAL-3 (report)"),
+    ("Member 4", "ALI BIN NOOR AZIZI", "306552", "Alyetok",
+     "#13 C2, #14 C4a (FCM), #15 C4b (comparison)"),
 ]
 
 REFERENCES = """## References
@@ -102,7 +106,13 @@ def setup_index(cells):
 
 def section_cells(cells, part):
     """Cells after the notebook's title/setup; for the A notebook keep only A1 or A2."""
-    body = cells[setup_index(cells) + 1:]
+    i = setup_index(cells)
+    body = cells[i + 1:]
+    # keep the setup cell's own code (constants etc.); only imports/path lines move to the shared setup
+    rest = "\n".join(l for l in src(cells[i]).splitlines()
+                     if not l.strip().startswith(("import ", "from ", "sys.path", "%"))).strip()
+    if rest and part != "A2":
+        body = [{"cell_type": "code", "source": rest}] + body
     if part is None:
         return body
     split = next(i for i, c in enumerate(body) if c["cell_type"] == "markdown" and src(c).startswith("## A2"))
@@ -146,7 +156,7 @@ def main():
         "**Instructor:** Mohamad Raziff Ramli, PhD  \n"
         "**Submission:** 20 December 2026\n\n"
         "| Member | Name | Matric No. | GitHub |\n|---|---|---|---|\n"
-        + "".join(f"| {m} | _to fill_ | _to fill_ | {g} |\n" for m, g, _ in MEMBERS)
+        + "".join(f"| {m} | {n} | {mat} | {g} |\n" for m, n, mat, g, _ in MEMBERS)
         + "\n**Dataset:** UCI Optical Recognition of Handwritten Digits (Alpaydin & Kaynak, 1998), "
         "loaded with `sklearn.datasets.load_digits`; digits **0, 1, 4 and 7** (720 samples, 64 pixel features). "
         "Source: https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
@@ -179,8 +189,8 @@ def main():
 
     cells.append(md(REFERENCES))
     cells.append(md(
-        "## Member contributions\n\n| Member | Name | GitHub | Responsibilities (GitHub issues) |\n|---|---|---|---|\n"
-        + "".join(f"| {m} | _to fill_ | {g} | {r} |\n" for m, g, r in MEMBERS)
+        "## Member contributions\n\n| Member | Name | Matric No. | GitHub | Responsibilities (GitHub issues) |\n|---|---|---|---|---|\n"
+        + "".join(f"| {m} | {n} | {mat} | {g} | {r} |\n" for m, n, mat, g, r in MEMBERS)
     ))
     cells.append(code('print(f"Total runtime of this notebook: {time.time() - _NOTEBOOK_START:.1f} s")'))
 
