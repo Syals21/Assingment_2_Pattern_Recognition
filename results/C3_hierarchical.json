@@ -1,0 +1,17 @@
+{
+  "method": "Agglomerative (ward linkage)",
+  "linkage": "ward",
+  "chosen_k": 4,
+  "cut_height": 72.86,
+  "wcss": 30021.23,
+  "silhouette": 0.1904,
+  "ari": 0.6744,
+  "cophenetic_correlation": 0.3766,
+  "fit_time_s": 0.0109,
+  "cluster_sizes": [
+    176,
+    189,
+    27,
+    328
+  ]
+}
