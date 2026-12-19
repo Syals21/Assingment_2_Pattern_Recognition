@@ -102,7 +102,13 @@ def setup_index(cells):
 
 def section_cells(cells, part):
     """Cells after the notebook's title/setup; for the A notebook keep only A1 or A2."""
-    body = cells[setup_index(cells) + 1:]
+    i = setup_index(cells)
+    body = cells[i + 1:]
+    # keep the setup cell's own code (constants etc.); only imports/path lines move to the shared setup
+    rest = "\n".join(l for l in src(cells[i]).splitlines()
+                     if not l.strip().startswith(("import ", "from ", "sys.path", "%"))).strip()
+    if rest and part != "A2":
+        body = [{"cell_type": "code", "source": rest}] + body
     if part is None:
         return body
     split = next(i for i, c in enumerate(body) if c["cell_type"] == "markdown" and src(c).startswith("## A2"))
