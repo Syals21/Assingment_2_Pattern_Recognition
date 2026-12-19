@@ -1,0 +1,5 @@
+linkage,smallest cluster,silhouette,WCSS,cophenetic corr.,ARI vs digits,ARI vs K-Means (C1),same as scikit-learn
+single,1,0.5415,39068.3,0.859,-0.0,0.0,True
+complete,1,0.6437,38602.6,0.7962,-0.0,-0.0001,True
+average,1,0.6634,38644.4,0.9152,-0.0,-0.0,True
+ward,27,0.1904,30021.2,0.3766,0.6744,0.6645,True
