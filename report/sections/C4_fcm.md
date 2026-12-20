@@ -4,7 +4,7 @@
 
 ## Method
 
-**Fuzzy C-Means (FCM)** is a soft version of K-Means. Each image receives a membership between 0 and 1 in every cluster, and its memberships add to 1. The algorithm repeats two steps until the memberships stop changing: move each centre to the weighted mean of all images (weights u^m), then update each membership from the image's relative distances to the centres. We used scikit-fuzzy with K = CHOSEN_K = 4.
+**Fuzzy C-Means (FCM)** (Bezdek, 1981) is a soft version of K-Means. Each image receives a membership between 0 and 1 in every cluster, and its memberships add to 1. The algorithm repeats two steps until the memberships stop changing: move each centre to the weighted mean of all images (weights u^m), then update each membership from the image's relative distances to the centres. We used scikit-fuzzy with K = CHOSEN_K = 4.
 
 ## Fuzzifier m = 2
 
@@ -27,4 +27,4 @@ All 720 rows sum to 1 (within rounding).
 
 ## Ambiguous sample: hard vs fuzzy
 
-**Sample 255** (a 4) has no dominant cluster. A hard assignment puts it in cluster 0, which is mostly 7s, although cluster 3, mostly 4s, is only 0.02 behind (`report/figures/C4_ambiguous.png`). Overall, 271 images have a highest membership above 0.9 and 47 are below 0.5. With hard labels, 90.4 % of images fall in their own digit's cluster (silhouette 0.189, ARI 0.772). The match is 95.6 % for images with membership of at least 0.7 and 74.4 % below it, so fuzzy membership is a useful measure of confidence that hard clustering does not provide.
+**Sample 255** (a 4) has no dominant cluster. A hard assignment puts it in cluster 0, which is mostly 7s, although cluster 3, mostly 4s, is only 0.02 behind (`report/figures/C4_ambiguous.png`). Overall, 271 images have a highest membership above 0.9 and 47 are below 0.5 (`report/figures/C4_memberships.png`). With hard labels, 90.4 % of images fall in their own digit's cluster (silhouette 0.189, ARI 0.772). The match is 95.6 % for images with membership of at least 0.7 and 74.4 % below it, so fuzzy membership is a useful measure of confidence that hard clustering does not provide.

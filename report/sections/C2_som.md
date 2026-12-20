@@ -4,7 +4,7 @@
 
 ## SOM overview
 
-A **Self-Organising Map (SOM)** is a grid of nodes, each holding a weight vector with the same 64 features as an image. It learns without labels and places similar weight vectors close together on the grid, giving a two-dimensional view of the data. We trained a 5×5 map on `X_clust` (720 images) using MiniSom: weights initialised from the first two principal components, 10,000 single-sample updates, learning rate 0.5 and neighbourhood width σ = 1.5.
+A **Self-Organising Map (SOM)** (Kohonen, 1990) is a grid of nodes, each holding a weight vector with the same 64 features as an image. It learns without labels and places similar weight vectors close together on the grid, giving a two-dimensional view of the data. We trained a 5×5 map on `X_clust` (720 images) using MiniSom (Vettigli, 2018): weights initialised from the first two principal components, 10,000 single-sample updates, learning rate 0.5 and neighbourhood width σ = 1.5.
 
 The map has a **quantisation error** (mean distance from an image to its closest node) of 4.564 and a **topographic error** (share of images whose two closest nodes are not adjacent) of 0.047. A 10×10 map fitted more closely (3.517) but had a higher topographic error (0.096) and 9 empty nodes, so we kept 5×5.
 

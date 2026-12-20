@@ -4,7 +4,7 @@
 
 ## Method
 
-**Bootstrapping** creates a new training set by drawing *n* records from the original training set **with replacement**, where *n* is the size of the original set. Each drawn record is put back, so it can be selected again. We generated three bootstrap samples from the 576 training records with `numpy.random.default_rng(seed).choice(576, size=576, replace=True)`, using seeds 42, 43 and 44 so that the samples differ but can be reproduced. Only the training set is resampled; the test set is never used.
+**Bootstrapping** (Efron & Tibshirani, 1993) creates a new training set by drawing *n* records from the original training set **with replacement**, where *n* is the size of the original set. Each drawn record is put back, so it can be selected again. We generated three bootstrap samples from the 576 training records with `numpy.random.default_rng(seed).choice(576, size=576, replace=True)`, using seeds 42, 43 and 44 so that the samples differ but can be reproduced. Only the training set is resampled; the test set is never used.
 
 ## Results
 

@@ -4,7 +4,7 @@
 
 ## Method
 
-Bagging (bootstrap aggregating) trains many learners on bootstrap samples of the training set, as shown in B1, and combines their predictions by majority vote. We compared a single Decision Tree with bagging using 10 and 30 Decision Trees. All models were trained on the same 576 training images with `random_state = 42`, and the bagging models used `oob_score=True`. The test set was only used for the final evaluation.
+Bagging (bootstrap aggregating; Breiman, 1996) trains many learners on bootstrap samples of the training set, as shown in B1, and combines their predictions by majority vote. We compared a single Decision Tree with bagging using 10 and 30 Decision Trees. All models were trained on the same 576 training images with `random_state = 42`, and the bagging models used `oob_score=True`. The test set was only used for the final evaluation.
 
 ## Model selection
 
