@@ -23,6 +23,7 @@ from build_final import MEMBERS, REFERENCES
 
 ROOT = Path(__file__).resolve().parent.parent
 SEC, FIG, OUT = ROOT / "report/sections", ROOT / "report/figures", ROOT / "report/final_report.pdf"
+LOGO = ROOT / "report/assets/uum_logo.png"
 REPO = "https://github.com/Syals21/Assingment_2_Pattern_Recognition"
 BROWSERS = [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
             r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"]
@@ -114,13 +115,13 @@ tr { break-inside: avoid; } .twrap { break-inside: avoid; }
 figure { margin: 0; text-align: center; flex: 0 1 auto; }
 figure img { display: block; margin: 0 auto; max-width: 100%; }
 figcaption { font-size: 8.5pt; line-height: 1.35; color: #333; margin-top: 5px; }
-.cover { page: cover; height: 250mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; padding-top: 14mm; }
-.cover .uni { font-size: 17pt; font-weight: 600; letter-spacing: .5px; color: #12355b; }
-.cover .course { font-size: 13pt; margin-top: 8px; }
-.cover .title { font-size: 25pt; font-weight: 700; line-height: 1.25; color: #12355b; }
-.cover .sub { font-size: 14pt; margin-top: 12px; }
-.cover table { width: 88%; margin: 0 auto; font-size: 10.5pt; text-align: left; } .cover th { font-size: 10pt; }
-.cover .meta { font-size: 11.5pt; line-height: 1.8; }
+.cover { page: cover; height: 250mm; padding-top: 12mm; text-align: center; font: 700 12pt/1.9 Calibri, Carlito, Arial, sans-serif; color: #000; }
+.cover img { width: 74mm; display: block; margin: 0 auto 13mm; }
+.cover hr { width: 125mm; border: 0; border-top: 1.2px dashed #000; margin: 0 auto; }
+.cover div { padding: 12mm 0; }
+.cover table { width: 152mm; margin: 14mm auto 0; font: inherit; line-height: 1.4; }
+.cover th, .cover td { text-align: center; border: 1px solid #000; padding: 8px 10px; background: #fff; }
+.cover th { background: #ffc000; color: #000; font: inherit; }
 .toc a { display: flex; align-items: baseline; gap: 6px; } .toc .dots { flex: 1; border-bottom: 1px dotted #999; }
 .toc .l1 { font-weight: 700; margin-top: 9px; } .toc .l2 { margin-left: 16px; } .toc div { font-size: 11pt; line-height: 1.75; }
 .refs p, .refs li { text-align: left; } .refs ul { list-style: none; padding: 0; } .refs li { padding-left: 22px; text-indent: -22px; margin-bottom: 6px; }
@@ -237,12 +238,12 @@ def build_body():
 
 def page(body, numbers):
     rows = "".join(f"<tr><td>{n}</td><td>{mat}</td></tr>" for _, n, mat, _, _ in MEMBERS)
-    cover = ('<section class="cover"><div><div class="uni">UNIVERSITI UTARA MALAYSIA</div>'
-             '<div class="course">STTHK 3013 Pattern Recognition &amp; Analysis (A261)</div></div>'
-             '<div><div class="title">Handwritten Digit Recognition with Ensemble Learning and Clustering</div>'
-             '<div class="sub">Group Assignment 2</div></div>'
-             f"<table><thead><tr><th>Name</th><th>Matric no.</th></tr></thead><tbody>{rows}</tbody></table>"
-             '<div class="meta">Instructor: Mohamad Raziff Ramli, PhD<br>Submission date: 20 December 2026</div></section>')
+    cover = (f'<section class="cover"><img src="{LOGO.as_uri()}" alt="Universiti Utara Malaysia"><hr>'
+             "<div>SCHOOL OF COMPUTING<br>COLLEGE OF ARTS AND SCIENCES<br>SESSION 2026/2027 (A261)<br>STTHK3013<br>"
+             "PATTERN RECOGNITION &amp; ANALYSIS</div><hr>"
+             "<div>GROUP ASSIGNMENT 2: HANDWRITTEN DIGIT RECOGNITION<br>WITH ENSEMBLE LEARNING AND CLUSTERING<br><br>"
+             "DR. MOHAMAD RAZIFF RAMLI<br>SUBMISSION DATE: 20 DEC 2026</div><hr>"
+             f"<table><thead><tr><th>NAME</th><th>MATRICS NUMBER</th></tr></thead><tbody>{rows}</tbody></table></section>")
     lines = "".join(f'<div class="l{lv}"><a href="#{hid}"><span>{t}</span><span class="dots"></span><span>{numbers.get(hid, "00")}</span></a></div>'
                     for lv, t, hid in toc)
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>STTHK 3013 Group Assignment 2 Report</title>'
