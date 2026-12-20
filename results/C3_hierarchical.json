@@ -7,7 +7,7 @@
   "silhouette": 0.1904,
   "ari": 0.6744,
   "cophenetic_correlation": 0.3766,
-  "fit_time_s": 0.0109,
+  "fit_time_s": 0.0247,
   "cluster_sizes": [
     176,
     189,
