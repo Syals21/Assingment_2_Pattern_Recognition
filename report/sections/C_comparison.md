@@ -4,7 +4,7 @@
 
 ## Quantitative comparison
 
-All four methods were run at K = 4 on the 720 digit images. WCSS and silhouette were measured on the same 64-feature matrix `X_clust` for every method; the adjusted Rand index (ARI) compares the clusters with the true digits after clustering and was not used to cluster (`report/figures/C4b_metrics.png`).
+All four methods were run at K = 4 on the 720 digit images. WCSS and silhouette were measured on the same 64-feature matrix `X_clust` for every method; the adjusted Rand index (ARI; Hubert & Arabie, 1985) compares the clusters with the true digits after clustering and was not used to cluster (`report/figures/C4b_metrics.png`).
 
 | Method | Clustered on | WCSS | Silhouette | ARI | Cluster sizes |
 |---|---|---|---|---|---|

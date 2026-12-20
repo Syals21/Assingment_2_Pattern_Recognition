@@ -8,7 +8,7 @@
 
 ## Effect of linkage
 
-The linkage defines the distance between two clusters: the closest pair of points (**single**), the farthest pair (**complete**), the mean of all pairs (**average**) or the increase in within-cluster variance (**Ward**).
+The linkage defines the distance between two clusters: the closest pair of points (**single**), the farthest pair (**complete**), the mean of all pairs (**average**) or the increase in within-cluster variance (**Ward**; Ward, 1963).
 
 | Linkage | Cluster sizes (K = 4) | Silhouette | Cophenetic corr. | WCSS | ARI vs digits |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ The linkage defines the distance between two clusters: the closest pair of point
 | Average | 717, 1, 1, 1 | 0.663 | 0.915 | 38,644 | 0.000 |
 | **Ward** | **328, 189, 176, 27** | **0.190** | **0.377** | **30,021** | **0.674** |
 
-Single, complete and average linkage put over 99 % of the images in one cluster. In theory, single linkage tends to **chain** clusters through close pairs, while complete linkage gives compact clusters but is sensitive to outliers. Here outliers dominate all three. Four images have ink in pixels that are blank in almost every other image, and standardisation turns those pixels into values of about 19–27 standard deviations (`report/figures/C3_outliers.png`). These images lie so far from the rest that they are merged last. Ward instead merges the clusters that add the least variance, which favours larger, compact groups.
+Single, complete and average linkage put over 99 % of the images in one cluster. In theory, single linkage tends to **chain** clusters through close pairs (`report/figures/C3_dendrogram_single.png`), while complete linkage gives compact clusters but is sensitive to outliers. Here outliers dominate all three. Four images have ink in pixels that are blank in almost every other image, and standardisation turns those pixels into values of about 19–27 standard deviations (`report/figures/C3_outliers.png`). These images lie so far from the rest that they are merged last. Ward instead merges the clusters that add the least variance, which favours larger, compact groups.
 
 The high silhouettes of the first three linkages are therefore misleading: they reward isolating a few extreme images. We rejected any result with a cluster smaller than 1 % of the data, and only **Ward** remained.
 
