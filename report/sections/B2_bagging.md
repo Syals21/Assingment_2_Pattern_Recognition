@@ -30,4 +30,4 @@ A fully grown tree has low bias but high variance, because small changes in the 
 
 ## Computational cost
 
-The single tree fitted in 0.013 s, bagging with 10 trees in 0.114 s (about 8.8 times longer) and bagging with 30 trees in 0.201 s (about 15.5 times longer). Prediction time also grows with the number of trees, from 0.0009 s to 0.0228 s and 0.0547 s, because every tree has to vote. The trees are independent, so they can be trained in parallel with `n_jobs=-1`. This is why 30 trees took less than three times as long as 10. On this small dataset the extra cost is negligible compared with the gain in accuracy and stability.
+The bagging models took many times longer to fit than the single tree, and their prediction time was also higher, because every tree has to be trained and has to vote. The trees are independent, so they can be trained in parallel with `n_jobs=-1`. On this small dataset the start-up of the parallel workers is a large part of the time, so the times for 10 and 30 trees are close and can change order between runs. The extra cost is small in absolute terms, well under a second, and it buys better accuracy and stability.
