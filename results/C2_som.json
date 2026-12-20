@@ -13,7 +13,7 @@
   "ari": 0.942,
   "ari_mean_10_seeds": 0.7827,
   "ari_std_10_seeds": 0.154,
-  "fit_time_s": 0.6184,
+  "fit_time_s": 0.7662,
   "cluster_sizes": [
     167,
     188,

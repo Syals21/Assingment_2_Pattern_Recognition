@@ -24,7 +24,7 @@ To avoid **data leakage**, the classification scaler is fitted on the **training
 
 ## Clustering feature matrix
 
-All four clustering methods use the same matrix, **`X_clust` (720 × 64)**. It contains every cleaned sample and **no labels**; the labels are kept separately in `y_clust` for interpretation after clustering. With no train/test split in clustering, `X_clust` is standardised on all 720 samples. No subset was needed, because 720 samples are small enough for hierarchical clustering, SOM and FCM.
+All clustering methods start from the same matrix, **`X_clust` (720 × 64)**. K-Means, SOM and hierarchical clustering use all 64 features; FCM uses the 2-D PCA projection of this matrix, because with the required m = 2 it collapses on 64 features (see C4). `X_clust` contains every cleaned sample and **no labels**; the labels are kept separately in `y_clust` for interpretation after clustering. With no train/test split in clustering, `X_clust` is standardised on all 720 samples. No subset was needed, because 720 samples are small enough for hierarchical clustering, SOM and FCM.
 
 ## Visualisation
 

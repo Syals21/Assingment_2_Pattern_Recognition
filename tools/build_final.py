@@ -55,9 +55,15 @@ REFERENCES = """## References
 - Alpaydin, E., & Kaynak, C. (1998). *Optical recognition of handwritten digits* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C50P49
 
 **Methods**
+- Arthur, D., & Vassilvitskii, S. (2007). k-means++: The advantages of careful seeding. In *Proceedings of the Eighteenth Annual ACM-SIAM Symposium on Discrete Algorithms* (pp. 1027–1035).
+- Bezdek, J. C. (1981). *Pattern recognition with fuzzy objective function algorithms*. Plenum Press.
 - Breiman, L. (1996). Bagging predictors. *Machine Learning, 24*(2), 123–140.
 - Efron, B., & Tibshirani, R. J. (1993). *An introduction to the bootstrap*. Chapman & Hall.
+- Hubert, L., & Arabie, P. (1985). Comparing partitions. *Journal of Classification, 2*, 193–218.
+- Kohonen, T. (1990). The self-organizing map. *Proceedings of the IEEE, 78*(9), 1464–1480.
+- Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. *Journal of Computational and Applied Mathematics, 20*, 53–65.
 - van der Maaten, L., & Hinton, G. (2008). Visualizing data using t-SNE. *Journal of Machine Learning Research, 9*, 2579–2605.
+- Ward, J. H. (1963). Hierarchical grouping to optimize an objective function. *Journal of the American Statistical Association, 58*(301), 236–244.
 
 **Software**
 - Harris, C. R., Millman, K. J., van der Walt, S. J., et al. (2020). Array programming with NumPy. *Nature, 585*(7825), 357–362. https://doi.org/10.1038/s41586-020-2649-2
@@ -66,9 +72,7 @@ REFERENCES = """## References
 - Pedregosa, F., Varoquaux, G., Gramfort, A., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830.
 - Virtanen, P., Gommers, R., Oliphant, T. E., et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. *Nature Methods, 17*, 261–272.
 - Vettigli, G. (2018). *MiniSom: Minimalistic and NumPy-based implementation of the self organizing map* [Computer software]. https://github.com/JustGlowing/minisom
-- scikit-fuzzy developers. (n.d.). *scikit-fuzzy: Fuzzy logic toolkit for SciPy* [Computer software]. https://github.com/scikit-fuzzy/scikit-fuzzy
-
-_Owners of Parts B2–C4: add any extra method references your sections cite._"""
+- scikit-fuzzy developers. (n.d.). *scikit-fuzzy: Fuzzy logic toolkit for SciPy* [Computer software]. https://github.com/scikit-fuzzy/scikit-fuzzy"""
 
 _id = 0
 

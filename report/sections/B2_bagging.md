@@ -8,7 +8,7 @@ Bagging (bootstrap aggregating) trains many learners on bootstrap samples of the
 
 ## Model selection
 
-The best bagging model was chosen with 5-fold stratified cross-validation on the training set, scored with macro F1. The single tree scored 0.9379 ± 0.0274, bagging with 10 trees scored 0.9809 ± 0.0085 and bagging with 30 trees scored 0.9844 ± 0.0066. Bagging with 30 trees was selected because it had the highest mean and the lowest spread. The OOB scores agreed with this choice, at 0.9479 for 10 trees and 0.9740 for 30 trees.
+The best bagging model was chosen with 5-fold stratified cross-validation on the training set, scored with macro F1. The single tree scored 0.9379 ± 0.0274, bagging with 10 trees scored 0.9809 ± 0.0085 and bagging with 30 trees scored 0.9844 ± 0.0066. Bagging with 30 trees was selected because it had the highest mean and the lowest spread. The OOB scores agreed with this choice, at 0.9479 for 10 trees and 0.9740 for 30 trees. The 10-tree score is slightly too low, because 5 of the 576 training images were never out of bag and so have no OOB vote.
 
 ## Results
 
