@@ -1,15 +1,9 @@
-"""Shared setup for every notebook in this project (owned by issue #1).
+"""Shared setup: dataset, cleaning, train/test split, scaling and helper functions.
 
-Every notebook in notebooks/ starts with:
-
-    import sys, os
-    sys.path.insert(0, os.path.abspath(".."))
-    from common import *
-
-Contract (names and shapes must NOT change once agreed):
+Main names:
 
     RANDOM_STATE                        int, 42; use for every random_state / seed
-    CHOSEN_K                            int, number of clusters (placeholder 3; set by issue #10)
+    CHOSEN_K                            int, number of clusters (4, chosen in C1)
     CLASSES                             list of class labels kept from the dataset
     X_train, X_test, y_train, y_test    80:20 stratified split, scaled (scaler fitted on X_train only)
     X_train_raw, X_test_raw             same split before scaling
@@ -20,7 +14,7 @@ Contract (names and shapes must NOT change once agreed):
     pca_2d(X)                           -> (n, 2) PCA projection (PCA fitted on X_clust)
     save_fig(name)                      saves current figure to report/figures/<name>.png (dpi 150)
 
-Extra names for Part A (issues #2 and #3), read-only:
+Names used in Part A:
 
     X_original, y_original              the selected classes BEFORE cleaning (duplicates still in)
     X_clean, y_clean                    the selected classes AFTER cleaning, unscaled
@@ -47,7 +41,7 @@ FIG_DIR = ROOT / "report" / "figures"
 RESULTS_DIR = ROOT / "results"
 
 RANDOM_STATE = 42
-CHOSEN_K = 4          # chosen in C1 (issue #10): the case study has 4 digit classes; see notebooks/C1_kmeans.ipynb
+CHOSEN_K = 4          # chosen in C1: the case study has 4 digit classes
 CLASSES = [0, 1, 4, 7]  # 4 visually distinct digits, so K = 2..5 in Part C can match real classes
 
 # ---------------------------------------------------------------------------

@@ -40,13 +40,13 @@ PARTS = [
 
 MEMBERS = [
     ("Member 1", "WAN AQIL AMSYAR BIN MOHD ZAILANI", "306489", "wan4qil",
-     "#1 SETUP, #2 A1, #3 A2, #4 B1, #5 FINAL-1 (merge notebook)"),
+     "Dataset choice and shared code (#1), A1 (#2), A2 (#3), B1 (#4), merging the final notebook (#5)"),
     ("Member 2", "IZZUAN ISKANDAR BIN MD GHAZALI", "306660", "izzuanghazali05-svg",
-     "#6 B2, #7 B3a (voting), #8 B3b (diagram), #9 FINAL-2 (final check)"),
+     "B2 (#6), B3 voting system (#7), B3 architecture diagram (#8), final check (#9)"),
     ("Member 3", "MUHAMMAD SYABIL BIN SAHUL HAMID", "308234", "Syals21",
-     "#10 C1 (K-Means, choose K), #11 C3, #12 FINAL-3 (report)"),
+     "C1 and choice of K (#10), C3 (#11), report assembly and conclusion (#12)"),
     ("Member 4", "ALI BIN NOOR AZIZI", "306552", "Alyetok",
-     "#13 C2, #14 C4a (FCM), #15 C4b (comparison)"),
+     "C2 (#13), C4 Fuzzy C-Means (#14), C4 comparison of the four methods (#15)"),
 ]
 
 REFERENCES = """## References
