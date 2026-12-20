@@ -1,0 +1,4 @@
+Model,Fit time (ms),Predict time (ms),Fit time vs single tree
+Decision Tree,3.6,0.2,1.0
+Bagging (10 trees),35.9,1.61,9.9
+Bagging (30 trees),94.9,3.33,26.2

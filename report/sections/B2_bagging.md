@@ -28,6 +28,20 @@ The single tree made 8 errors out of 144 test images, while bagging with 30 tree
 
 A fully grown tree has low bias but high variance, because small changes in the data can change its splits a lot. Averaging many trees trained on different bootstrap samples reduces this variance. We repeated training with 10 random seeds (`report/figures/B2_stability_boxplot.png`). The mean test accuracy was 0.9424 for the single tree, 0.9611 for 10 trees and 0.9639 for 30 trees, with standard deviations of 0.0034, 0.0059 and 0.0029. Bagging with 30 trees was both the most accurate and the most stable, and 10 trees varied slightly more than the single tree, so a small ensemble is not automatically steadier. The single tree's low spread should be read carefully. Changing the seed only changes how ties between equal splits are broken, so it hides how sensitive a tree is to its training data. That sensitivity appeared in B1, where trees trained on different samples disagreed on 6.2% of the test images.
 
+To measure it directly, we trained each model on 20 training sets resampled from the training data. The model's own seed stayed fixed, so only the data changed.
+
+| Model | Mean test accuracy | Std of accuracy | Predictions that change |
+|---|---|---|---|
+| Decision Tree | 0.9229 | 0.0174 | 10.2 % |
+| Bagging (10 trees) | 0.9535 | 0.0130 | 4.4 % |
+| Bagging (30 trees) | 0.9583 | 0.0135 | 3.7 % |
+
+Between two resampled training sets, the single tree changed its prediction for 10.2 % of the test images on average, against 4.4 % with 10 trees and 3.7 % with 30 trees. This is the variance reduction that bagging is designed to give. Going from 10 to 30 trees added little, and the standard deviation of accuracy did not fall further. The accuracies are lower than in the main results because each resampled set leaves out about 37 % of the training images.
+
 ## Computational cost
 
-The bagging models took many times longer to fit than the single tree, and their prediction time was also higher, because every tree has to be trained and has to vote. The trees are independent, so they can be trained in parallel with `n_jobs=-1`. On this small dataset the start-up of the parallel workers is a large part of the time, so the times for 10 and 30 trees are close and can change order between runs. The extra cost is small in absolute terms, well under a second, and it buys better accuracy and stability.
+We timed each model on one CPU core and took the median of 20 runs.
+
+[[B2_COST_TABLE]]
+
+Training time grows almost in proportion to the number of trees: about 10 times the single tree's time for 10 trees and roughly 25 to 30 times for 30 trees. Prediction is also slower, because every tree has to vote. The trees are independent, so they can be trained in parallel with `n_jobs=-1`, but on this small dataset starting the parallel workers takes a large part of the time. Even 30 trees train in about a tenth of a second, so the better accuracy and stability cost very little here.

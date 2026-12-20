@@ -47,7 +47,7 @@ FIG_DIR = ROOT / "report" / "figures"
 RESULTS_DIR = ROOT / "results"
 
 RANDOM_STATE = 42
-CHOSEN_K = 4          # chosen in issue #10 (C1): elbow + silhouette + 4 digit classes; see notebooks/C1_kmeans.ipynb
+CHOSEN_K = 4          # chosen in C1 (issue #10): the case study has 4 digit classes; see notebooks/C1_kmeans.ipynb
 CLASSES = [0, 1, 4, 7]  # 4 visually distinct digits, so K = 2..5 in Part C can match real classes
 
 # ---------------------------------------------------------------------------

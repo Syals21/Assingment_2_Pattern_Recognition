@@ -4,7 +4,7 @@
 
 ## Method
 
-**Fuzzy C-Means (FCM)** (Bezdek, 1981) is a soft version of K-Means. Each image receives a membership between 0 and 1 in every cluster, and its memberships add to 1. The algorithm repeats two steps until the memberships stop changing: move each centre to the weighted mean of all images (weights u^m), then update each membership from the image's relative distances to the centres. We used scikit-fuzzy with K = CHOSEN_K = 4.
+**Fuzzy C-Means (FCM)** (Bezdek, 1981) is a soft version of K-Means. Each image receives a membership between 0 and 1 in every cluster, and its memberships add to 1. The algorithm repeats two steps until the memberships stop changing: move each centre to the weighted mean of all images (weights u^m), then update each membership from the image's relative distances to the centres. We used scikit-fuzzy with K = 4, as chosen in C1.
 
 ## Fuzzifier m = 2
 
@@ -14,16 +14,16 @@ To keep m = 2 as the brief requires, the final model clusters the **2-D PCA proj
 
 ## Membership values and row sums
 
-| Sample | Cluster 0 | Cluster 1 | Cluster 2 | Cluster 3 |
-|---|---|---|---|---|
-| 648 | 0.9996 | 0.0002 | 0.0001 | 0.0001 |
-| 673 | 0.0016 | 0.9937 | 0.0007 | 0.0040 |
-| 373 | 0.0004 | 0.0003 | 0.9986 | 0.0007 |
-| 50 | 0.0006 | 0.0024 | 0.0009 | 0.9962 |
-| 255 | 0.2919 | 0.1740 | 0.2643 | 0.2698 |
-| 642 | 0.3055 | 0.2468 | 0.1493 | 0.2984 |
+| Sample | Cluster 0 | Cluster 1 | Cluster 2 | Cluster 3 | Row sum | Hard cluster | True digit |
+|---|---|---|---|---|---|---|---|
+| 648 | 0.9996 | 0.0002 | 0.0001 | 0.0001 | 1.0000 | 0 | 7 |
+| 673 | 0.0016 | 0.9937 | 0.0007 | 0.0040 | 1.0000 | 1 | 1 |
+| 373 | 0.0004 | 0.0003 | 0.9986 | 0.0007 | 1.0000 | 2 | 0 |
+| 50 | 0.0006 | 0.0024 | 0.0009 | 0.9962 | 1.0000 | 3 | 4 |
+| 255 | 0.2919 | 0.1740 | 0.2643 | 0.2698 | 1.0000 | 0 | 4 |
+| 642 | 0.3055 | 0.2468 | 0.1493 | 0.2984 | 1.0000 | 0 | 4 |
 
-All 720 rows sum to 1 (within rounding).
+The row sums use the unrounded memberships. We checked all 720 rows, and every one sums to 1 (within rounding). The hard cluster is the one with the highest membership, and the true digit is shown only to interpret the result. The first four samples belong clearly to one cluster. Samples 255 and 642 do not: both are 4s, but the hard rule puts them in cluster 0, which is mostly 7s.
 
 ## Ambiguous sample: hard vs fuzzy
 

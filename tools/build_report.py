@@ -8,10 +8,14 @@ Needs mistune and pypdf (pip install mistune pypdf) and Microsoft Edge or Google
 - Tables are numbered in order; captions are in FIGURES and TABLES below.
 - Members and references come from tools/build_final.py, so the report and final.ipynb stay the same.
 """
+import csv
+import html as html_lib
+import json
 import re
 import subprocess
 import sys
 import tempfile
+import textwrap
 import time
 from pathlib import Path
 
@@ -71,11 +75,13 @@ FIGURES = {
 }
 TABLES = {
     "B1_bootstrapping": ["Composition of the three bootstrap samples."],
-    "B2_bagging": ["Test-set results of the single tree and bagging."],
+    "B2_bagging": ["Test-set results of the single tree and bagging.",
+                   "Effect of changing the training data (20 resampled training sets).",
+                   "Median training and prediction time on one CPU core (20 runs)."],
     "B3_hybrid": ["Test-set results of the individual models and the voting ensembles."],
     "C1_kmeans": ["Random and K-Means++ initialisation, mean over 10 seeds (silhouette: mean ± std)."],
     "C3_hierarchical": ["Comparison of the four linkage methods at K = 4."],
-    "C4_fcm": ["Fuzzy memberships of six samples: four typical and two ambiguous."],
+    "C4_fcm": ["Fuzzy memberships and hard assignments of six samples: four typical and two ambiguous."],
     "C_comparison": ["The four clustering methods at K = 4.", "Strengths, limitations and suitability of the four methods."],
 }
 
@@ -90,7 +96,29 @@ SOFTWARE = """All experiments were run in Python with NumPy (Harris et al., 2020
 
 Project repository: <{repo}>"""
 
+# Key code for the appendix: (heading, file, first line contains, stop before the line that contains, or None for the whole cell)
+CODE = [
+    ("A2. Loading, cleaning, split and scaling", "common.py", "_digits = load_digits()", "# PCA used only for 2-D plots"),
+    ("B2 and B3. Evaluation metrics", "common.py", "def evaluate(", "def pca_2d("),
+    ("B1. Bootstrap samples", "B1_bootstrapping", "n = len(X_train)", "print(f\"Training set size"),
+    ("B1. Unique, repeated and OOB records", "B1_bootstrapping", "rows = []\nfor i, idx in enumerate(boot_idx, start=1):", "boot_table = "),
+    ("B2. Baseline tree and bagging", "B2_bagging", "models = {", "# With few trees"),
+    ("B2. Model selection by cross-validation on the training set", "B2_bagging", "cv = StratifiedKFold(", None),
+    ("B3. Base classifiers and choice of k", "B3_hybrid", "cv = StratifiedKFold(", None),
+    ("B3. Hard, soft and weighted voting", "B3_hybrid", "estimators = [", None),
+    ("C1. Random and K-Means++ initialisation", "C1_kmeans", "rows = []\nfor init in INITS:", "print(f\"{len(runs)} runs\")"),
+    ("C1. Final K-Means++ model", "C1_kmeans", "kmeans = KMeans(n_clusters=CHOSEN_K", "fit_time ="),
+    ("C2. Training the SOM and finding the BMUs", "C2_som", "ROWS, COLS = 5, 5", "print(f\"Weights"),
+    ("C3. Building the trees", "C3_hierarchical", "Z, fit_time = {}, {}", "pd.DataFrame(["),
+    ("C3. Cutting the trees", "C3_hierarchical", "labels = {m: fcluster(", "sizes ="),
+    ("C4. Fuzzy C-Means with m = 2", "C4_fcm", "M, ERROR, MAXITER", "# Step 2"),
+    ("C4. Final model and hard labels", "C4_fcm", "Z = pca_2d(X_clust)\nt0", "print(f\"Final model"),
+    ("C4. Row-sum check", "C4_fcm", "row_sums = U.sum(axis=1)", None),
+]
+
 CSS = """
+pre { font: 7.6pt/1.38 Consolas, monospace; background: #f6f8fa; border: 1px solid #d5dbe2; padding: 6px 8px; margin: 3px 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.codehead { font: 600 9pt 'Segoe UI', sans-serif; margin: 9px 0 2px; break-after: avoid; }
 @page { size: A4; margin: 22mm 22mm 20mm 22mm; @bottom-center { content: counter(page); font: 9pt 'Segoe UI', sans-serif; color: #555; } }
 @page cover { @bottom-center { content: none; } }
 * { box-sizing: border-box; }
@@ -169,6 +197,33 @@ def figure_html(names):
     return html
 
 
+def snippet(file, start, stop):
+    """Copy code straight from the project, so the appendix always matches the submitted notebook."""
+    if file.endswith(".py"):
+        text = (ROOT / file).read_text(encoding="utf-8")
+    else:
+        cells = json.loads((ROOT / "notebooks" / f"{file}.ipynb").read_text(encoding="utf-8"))["cells"]
+        hits = ["".join(c["source"]) for c in cells if c["cell_type"] == "code" and start in "".join(c["source"])]
+        if len(hits) != 1:
+            raise SystemExit(f"{file}: {len(hits)} cells contain {start!r}")
+        text = hits[0]
+    if start not in text or (stop and stop not in text.split(start, 1)[1]):
+        raise SystemExit(f"{file}: code markers not found: {start!r} / {stop!r}")
+    begin = text.rindex("\n", 0, text.index(start)) + 1 if "\n" in text[:text.index(start)] else 0
+    text = text[begin:]
+    if stop:
+        text = text[:text.rindex("\n", 0, text.index(stop, len(start))) + 1]
+    text = re.sub(r"\n# -{20,}", "", text)
+    return textwrap.dedent(text).strip()
+
+
+def cost_table():
+    """Timing table for B2, read from the file that final.ipynb writes."""
+    rows = list(csv.DictReader(open(ROOT / "results/B2_cost.csv", encoding="utf-8")))
+    return "\n".join(["| Model | Fit time (ms) | Predict time (ms) | Fit time vs single tree |", "|---|---|---|---|"]
+                     + [f"| {r['Model']} | {r['Fit time (ms)']} | {r['Predict time (ms)']} | {r['Fit time vs single tree']}× |" for r in rows])
+
+
 def heading(level, text, hid):
     toc.append((level, text, hid))
     return f'<h{level} id="{hid}">{text}</h{level}>'
@@ -180,6 +235,8 @@ def section(name):
     if "TODO" in text:
         raise SystemExit(f"{name}.md still contains a TODO")
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    if "[[B2_COST_TABLE]]" in text:
+        text = text.replace("[[B2_COST_TABLE]]", cost_table())
     text = re.split(r"^## References\s*$", text, flags=re.M)[0]      # one reference list at the end
     title = re.search(r"^# (.+)$", text, flags=re.M).group(1)
     text = re.sub(r"^# .+$", "", text, count=1, flags=re.M)
@@ -229,7 +286,14 @@ def build_body():
         "responsible for.</p>"
         f'<div class="tcap">Table {tab_no}. Contribution of each member.</div><table><thead><tr><th>Name</th><th>Matric no.</th>'
         f"<th>GitHub</th><th>Responsibilities (GitHub issue)</th></tr></thead><tbody>{rows}</tbody></table>")
-    html += heading(2, "Appendix: Software and reproducibility", "appendix") + render(SOFTWARE.format(repo=REPO))
+    html += heading(1, "Appendices", "appendices").replace("<h1", '<h1 class="flow"')
+    html += heading(2, "Appendix A. Software and reproducibility", "appendix_a") + render(SOFTWARE.format(repo=REPO))
+    html += heading(2, "Appendix B. Key code", "appendix_b") + (
+        "<p>This appendix shows the main code for each part, copied from the submitted notebook. Plotting code and repeated "
+        "steps are left out; the full code and its outputs are in <code>final.ipynb</code>. <code>X_clust</code> is the "
+        "scaled 720 × 64 clustering matrix, <code>CHOSEN_K</code> is 4 and <code>RANDOM_STATE</code> is 42.</p>")
+    for title, file, start, stop in CODE:
+        html += f'<div class="codehead">{title}</div><pre>{html_lib.escape(snippet(file, start, stop))}</pre>'
     unused = set(FIGURES) - set(fig_no)
     if unused:
         raise SystemExit(f"Figures with a caption but no mention in the text: {unused}")

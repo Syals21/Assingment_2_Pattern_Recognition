@@ -23,7 +23,9 @@ At every K, K-Means++ reached a **lower mean WCSS** with a **smaller spread** ac
 
 ## Choice of K
 
-WCSS always decreases as K grows, so it cannot choose K by itself. The **elbow curve** (`report/figures/C1_elbow.png`) has no single sharp corner, but the gains shrink: WCSS falls by 11.3 % from K = 2 to 3, 9.0 % from 3 to 4 and only 8.0 % from 4 to 5, so the curve flattens after **K = 4**. The **silhouette** (`report/figures/C1_silhouette.png`) rises modestly with K (0.16 → 0.21), which is typical for 64-dimensional pixel data. Its clearest step is from K = 3 to K = 4, where K-Means++ is also very stable. K = 5 scores slightly higher (0.219 vs 0.202 for the final models), but the fifth cluster only **splits the digit 1** into two writing styles: an upright vertical stroke (125 images) and a right-shifted "1" with a flag stroke at the top (57 images). Finally, the case study uses **four** digit classes. Combining the elbow, the silhouette and this domain knowledge, we chose **K = 4**, and set it as `CHOSEN_K` in `common.py` for C2, C3 and C4.
+WCSS always decreases as K grows, so it cannot choose K by itself. The **elbow curve** (`report/figures/C1_elbow.png`) has no sharp corner: WCSS falls by 11.3 % from K = 2 to 3, 9.0 % from 3 to 4 and 8.0 % from 4 to 5. The elbow is therefore weak and does not settle the question. The **silhouette** (`report/figures/C1_silhouette.png`) rises modestly with K (0.16 → 0.21), which is typical for 64-dimensional pixel data. Its largest step is from K = 3 to K = 4, but its highest value is at K = 5 (0.219 against 0.202 for the final models), so silhouette alone would favour K = 5.
+
+We still chose **K = 4**. The deciding reason is the case study, which contains **four** digits. The K = 5 result supports this choice, because its extra cluster only **splits the digit 1** into two writing styles: an upright vertical stroke (125 images) and a right-shifted "1" with a flag stroke at the top (57 images). The same K = 4 is used in C2, C3 and C4.
 
 ## Interpretation
 

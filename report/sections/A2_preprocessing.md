@@ -6,11 +6,11 @@
 
 The digits dataset is already numeric, so no feature extraction such as TF-IDF or MFCC is needed. Each 8 × 8 image is flattened row by row into a **64-dimensional vector of pixel intensities** (integers 0–16, where higher means more ink) (`report/figures/A2_feature_vector.png`). Every position has the same meaning in every image, so images can be compared feature by feature: with Euclidean distance in KNN, K-Means, SOM and FCM, or with threshold splits in decision trees. We keep the grey levels instead of binarising them, because they carry information about stroke thickness and position.
 
-**Constant features.** Six border pixels are 0 in all 720 images, and a seventh (`pixel_2_0`) is constant in the training set (`report/figures/A2_pixel_std.png`). We **keep all 64 features**. Trees never split on a constant feature, and after standard scaling these columns become zeros that add nothing to Euclidean distances, so they do no harm. Keeping them also preserves the agreed 64-column shape in `common.py` and allows images to be reshaped to 8 × 8 for plotting.
+**Constant features.** Six border pixels are 0 in all 720 images, and a seventh (`pixel_2_0`) is constant in the training set (`report/figures/A2_pixel_std.png`). We **keep all 64 features**. Trees never split on a constant feature, and after standard scaling these columns become zeros that add nothing to Euclidean distances, so they do no harm. Keeping them also allows images to be reshaped to 8 × 8 for plotting.
 
 ## Missing values and duplicates
 
-There are **no missing values** among the 46,080 feature values, because the UCI preprocessing program always produces a complete 8 × 8 grid. `common.py` still checks for missing values and raises an error if any appear. We counted exact duplicates **before** removal, both as identical pixels with the same label and as identical pixels with any label (to detect label conflicts). Both counts are **0**, so all 720 samples are kept. Removing duplicates matters because a duplicate in both the training and the test set would inflate test accuracy.
+There are **no missing values** among the 46,080 feature values, because the UCI preprocessing program always produces a complete 8 × 8 grid. Our code still checks for missing values and raises an error if any appear. We counted exact duplicates **before** removal, both as identical pixels with the same label and as identical pixels with any label (to detect label conflicts). Both counts are **0**, so all 720 samples are kept. Removing duplicates matters because a duplicate in both the training and the test set would inflate test accuracy.
 
 ## Train/test split
 
